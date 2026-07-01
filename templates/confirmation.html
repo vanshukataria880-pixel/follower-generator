@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaat Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container">
+        <div class="logo-mark">✓</div>
+        <h1>Submitted Successfully!</h1>
+        <p class="subtitle">followers will be added approx under 5 minutes !</p>
+
+        <div class="flash success" style="text-align:left; line-height:1.8;">
+            <strong>Username:</strong> {{ username }}<br>
+            <strong>Nickname:</strong> {{ nickname }}<br>
+            <strong>Quantity:</strong> {{ quantity }}
+        </div>
+
+        <!-- ---- Processing bar ---- -->
+        <p id="processing-label" style="color:var(--text-soft); font-size:13px; margin-top:20px; margin-bottom:8px; text-align:center;">
+            Processing your followers please don't close this tab or... <span id="percent-text">0%</span>
+        </p>
+        <div style="width:100%; background:rgba(255,255,255,0.15); border-radius:10px; overflow:hidden; height:16px;">
+            <div id="progress-bar" style="width:0%; height:100%; background:linear-gradient(135deg, var(--pink-hot), var(--pink-magenta)); transition: width 0.4s ease;"></div>
+        </div>
+
+        <a class="admin-link" href="{{ url_for('home') }}" style="margin-top:22px;">&larr; Back to Form</a>
+    </div>
+
+    <script>
+        // Getting quantity value from Jinja
+        const quantity = {{   quantity }};
+        const progressBar = document.getElementById('progress-bar');
+        const percentText = document.getElementById('percent-text');
+        const label = document.getElementById('processing-label');
+
+        let currentPercent = 0;
+        const increment = 100 / quantity;   // how much % increases per step
+        const intervalTime = 3000;          // 3 seconds per step
+
+        const timer = setInterval(() => {
+            currentPercent += increment;
+            if (currentPercent >= 100) {
+                currentPercent = 100;
+                clearInterval(timer);
+                label.innerHTML = "Process Complete ✓";
+            }
+            progressBar.style.width = currentPercent + "%";
+            percentText.innerText = Math.round(currentPercent) + "%";
+        }, intervalTime);
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Follower generator - Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container">
+        <img src="{{ url_for('static', filename='instagram.png') }}" alt="Logo" style="width:64px; height:64px; border-radius:20px; margin:0 auto 18px auto; display:block; object-fit:cover; box-shadow:0 8px 24px rgba(255,46,136,0.5);">
+        <h1>Follower generator</h1>
+        <p class="subtitle">Admin Login</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label for="username">Admin Username</label>
+            <input type="text" id="username" name="username" placeholder="admin" required>
+
+            <label for="password">Admin Password</label>
+            <input type="password" id="password" name="password" placeholder="password" required>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <a class="admin-link" href="{{ url_for('home') }}">&larr; Back to Home Page</a>
+    </div>
+</body>
+</html>

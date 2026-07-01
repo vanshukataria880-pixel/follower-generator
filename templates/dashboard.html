@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaat Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container wide">
+        <div class="top-bar">
+            <div style="display:flex; align-items:center; gap:12px;">
+                <img src="{{ url_for('static', filename='instagram.png') }}" alt="Logo" style="width:44px; height:44px; border-radius:12px; margin:0; display:block; object-fit:cover; box-shadow:0 6px 18px rgba(255,46,136,0.4);">
+                <h1 style="font-size:20px;">Follower generator</h1>
+            </div>
+            <a class="logout-btn" href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+        <p class="subtitle" style="text-align:left; margin-top:14px;">Users data (Username, Nickname &amp; Quantity)</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if users %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Nickname</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user['id'] }}</td>
+                    <td>{{ user['username'] }}</td>
+                    <td>{{ user['nickname'] }}</td>
+                    <td>{{ user['quantity'] }}</td>
+                    <td>
+                        <a href="{{ url_for('delete_user', user_id=user['id']) }}"
+                           onclick="return confirm('Confirm to delete !');"
+                           style="background:#ff4757; color:white; padding:6px 12px; border-radius:6px; text-decoration:none; font-size:12px; font-weight:600;">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color:var(--text-soft); opacity:0.8; margin-top:10px;">No data to observ here!</p>
+        {% endif %}
+    </div>
+</body>
+</html>
