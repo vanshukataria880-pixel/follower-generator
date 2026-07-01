@@ -111,6 +111,7 @@ def admin_logout():
     return redirect(url_for("admin_login"))
 
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()               # server start hote hi database check/create ho jayega
     app.run(debug=True, host="0.0.0.0")
